@@ -29,7 +29,13 @@ Trong app Claude trên máy tính: bấm **+** cạnh ô chat, chọn **Plugins*
 
 Sau đó gõ `/scene` để mở bảng chỉnh.
 
-## Dựng app hình nền
+## Tải app hình nền
+
+Tải file zip ở [Releases](https://github.com/manhnd76/dark-scenes/releases/latest), giải nén ra một thư mục riêng rồi mở `DesktopScenes.exe`. Cần Windows 10/11 64-bit và WebView2 (Windows 11 có sẵn), không cần cài .NET.
+
+App chưa ký số nên Windows có thể hiện cảnh báo SmartScreen ở lần mở đầu.
+
+## Tự dựng app
 
 Cần Windows 10/11, [.NET SDK 9](https://dotnet.microsoft.com/download/dotnet/9.0) và WebView2 (Windows 11 có sẵn).
 
@@ -41,3 +47,7 @@ app\DesktopScenes.exe
 ```
 
 Hai phần chạy riêng được. Có cả hai thì plugin báo cho app biết Claude đang bận hay nghỉ, qua `localhost:47613`, chỉ trong máy và không kèm nội dung trò chuyện.
+
+## Giấy phép
+
+[MIT](LICENSE), trừ `dark-scenes/hooks/make-colors.js` và `make-colors.d.ts`: hai file này lấy nguyên từ bộ công cụ làm mod của Claude Code, thuộc về Anthropic.

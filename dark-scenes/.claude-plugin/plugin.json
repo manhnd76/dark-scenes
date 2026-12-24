@@ -1,6 +1,7 @@
 {
   "name": "dark-scenes",
   "version": "0.3.0",
+  "license": "MIT",
   "description": "Six dark living backdrops (space, night sea, cyberpunk cat, ink painting, clockwork, noodle stall) with colour and brightness sliders, reacting to the pointer and to Claude working or resting.",
   "types": "./types/index.d.ts"
 }
