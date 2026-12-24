@@ -11,6 +11,26 @@ Sáu cảnh nền động tối cho Claude Code và cho desktop Windows, cùng c
 
 Các cảnh: Vũ trụ, Biển đêm, Mèo neon, Thủy mặc, Đồng hồ, Tiệm mì.
 
+### Trên desktop Windows
+
+| ![Hình nền Vũ trụ](docs/images/desktop-space.jpg) | ![Hình nền Biển đêm](docs/images/desktop-sea.jpg) |
+|:---:|:---:|
+| Vũ trụ | Biển đêm |
+| ![Hình nền Mèo neon](docs/images/desktop-cat.jpg) | ![Hình nền Thủy mặc](docs/images/desktop-ink.jpg) |
+| Mèo neon | Thủy mặc |
+| ![Hình nền Đồng hồ](docs/images/desktop-clockwork.jpg) | ![Hình nền Tiệm mì](docs/images/desktop-noodle.jpg) |
+| Đồng hồ | Tiệm mì |
+
+### Trong Claude Code
+
+Ảnh chụp từ trang thử giao diện của plugin, lúc Claude đang làm việc.
+
+| ![Plugin Vũ trụ](docs/images/claude-space.jpg) | ![Plugin Mèo neon](docs/images/claude-cat.jpg) |
+|:---:|:---:|
+| Vũ trụ | Mèo neon |
+| ![Plugin Thủy mặc](docs/images/claude-ink.jpg) | ![Plugin Tiệm mì](docs/images/claude-noodle.jpg) |
+| Thủy mặc | Tiệm mì |
+
 ## Cài plugin
 
 Trong phiên Claude Code ở terminal:
