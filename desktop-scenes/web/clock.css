@@ -1,0 +1,62 @@
+/* 1u is one point of the scenes' own 760-point page. */
+#clock{--u:calc(100vh / 760);--lit:hsl(var(--h) var(--s) 72%);--pale:hsl(var(--h) calc(var(--s) * .35) 88%);--soft:hsl(var(--h) calc(var(--s) * .3) 70%);
+position:fixed;left:55%;top:calc(96 * var(--u));transform:translateX(-50%);width:max-content;text-align:center;opacity:var(--dim);
+font:400 calc(16 * var(--u))/1.4 "Segoe UI",sans-serif;color:var(--pale);user-select:none;pointer-events:none}
+#clock[hidden],#clock [hidden],#clock.no-lunar .lunar{display:none}
+#clock .time{font-size:calc(92 * var(--u));line-height:1;font-variant-numeric:tabular-nums}
+#clock .time b,#clock .time i{font-weight:inherit;font-style:normal}
+#clock .solar{margin-top:calc(8 * var(--u));font-size:calc(19 * var(--u))}
+#clock .solar b{font-weight:600}
+#clock .solar b::after{content:", "}
+#clock .lunar{display:flex;gap:calc(12 * var(--u));align-items:center;justify-content:center;margin-top:calc(16 * var(--u));text-align:left}
+#clock .lunar i{font-style:normal;font-size:calc(30 * var(--u));line-height:1;font-variant-numeric:tabular-nums}
+#clock .lunar p{margin:0}
+#clock .lunar b,#clock .lunar span{display:block;font-weight:400}
+#clock .lunar span{font-size:calc(13.5 * var(--u));color:var(--soft)}
+#clock .feast{margin-top:calc(14 * var(--u));font-size:calc(15 * var(--u));color:var(--lit)}
+
+/* Space: thin figures, the lunar day inside a small orbit. */
+#clock.space .time{font-weight:200;text-shadow:0 0 calc(26 * var(--u)) hsl(var(--h) var(--s) 60% / .55)}
+#clock.space .lunar i{display:grid;place-items:center;width:calc(48 * var(--u));height:calc(48 * var(--u));border-radius:50%;font-size:calc(21 * var(--u));
+border:1px solid var(--lit);box-shadow:0 0 calc(12 * var(--u)) hsl(var(--h) var(--s) 60% / .5);background:radial-gradient(circle at 100% 50%,var(--lit) calc(3 * var(--u)),transparent calc(3.6 * var(--u)))}
+
+/* Sea: light from above, the lunar day in a drop of water. */
+#clock.sea .time{font-weight:300;background:linear-gradient(180deg,#fff,var(--lit) 70%,hsl(var(--h) var(--s) 45%));background-clip:text;color:transparent}
+#clock.sea .lunar i{display:grid;place-items:center;width:calc(46 * var(--u));height:calc(46 * var(--u));font-size:calc(20 * var(--u));border-radius:50% 50% 50% calc(6 * var(--u));
+background:linear-gradient(180deg,hsl(var(--h) var(--s) 60% / .45),hsl(var(--h) var(--s) 30% / .3));border:1px solid hsl(var(--h) var(--s) 72% / .7)}
+
+/* Cat: two colours of neon tube on narrow lettering. */
+#clock.cat{--pink:hsl(calc(var(--h) + 162) var(--s) 68%);font-family:Bahnschrift,"Segoe UI",sans-serif;font-stretch:75%}
+#clock.cat .time{font-weight:300;color:#f3ffff;text-shadow:0 0 calc(5 * var(--u)) var(--lit),0 0 calc(22 * var(--u)) var(--lit)}
+#clock.cat .time i{color:#fff2f8;text-shadow:0 0 calc(5 * var(--u)) var(--pink),0 0 calc(22 * var(--u)) var(--pink)}
+#clock.cat .lunar i{color:#fff2f8;border:2px solid var(--pink);border-radius:calc(8 * var(--u));padding:calc(8 * var(--u)) calc(10 * var(--u));text-shadow:0 0 calc(10 * var(--u)) var(--pink);box-shadow:0 0 calc(12 * var(--u)) hsl(calc(var(--h) + 162) var(--s) 60% / .5)}
+#clock.cat .feast{color:var(--pink)}
+
+/* Ink: a book hand, the lunar day carved in a red seal. */
+#clock.ink{font-family:"Palatino Linotype","Book Antiqua",serif}
+#clock.ink .time{font-size:calc(84 * var(--u));color:hsl(var(--h) calc(var(--s) * .6) 84%)}
+#clock.ink .solar b{font-weight:400;font-style:italic}
+#clock.ink .lunar i{display:grid;place-items:center;width:calc(46 * var(--u));height:calc(46 * var(--u));font-size:calc(25 * var(--u));font-weight:700;color:#f6e9dc;background:#ad2f1f;
+border-radius:calc(7 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)) calc(3 * var(--u));box-shadow:inset 0 0 0 calc(3 * var(--u)) #ad2f1f,inset 0 0 0 calc(4.2 * var(--u)) #f6e9dc}
+#clock.ink .feast{color:#e0705c}
+
+/* Clockwork: figures on split brass leaves, the date on a riveted plate. */
+#clock.clockwork{font-family:Cambria,Georgia,serif;--brass:hsl(var(--h) calc(var(--s) * .7) 58%)}
+#clock.clockwork .time{display:flex;justify-content:center;align-items:center;gap:calc(8 * var(--u));font-size:calc(74 * var(--u))}
+#clock.clockwork .time b{font-weight:700;padding:calc(10 * var(--u)) calc(14 * var(--u));color:hsl(var(--h) calc(var(--s) * .7) 80%);border:calc(2 * var(--u)) solid var(--brass);border-radius:calc(8 * var(--u));
+background:linear-gradient(180deg,hsl(var(--h) 22% 17%) 49%,#050403 49%,#050403 51%,hsl(var(--h) 22% 11%) 51%);box-shadow:0 calc(4 * var(--u)) calc(14 * var(--u)) #000a}
+#clock.clockwork .time i{color:var(--brass);font-size:calc(50 * var(--u))}
+#clock.clockwork .solar{margin-top:calc(14 * var(--u))}
+#clock.clockwork .lunar{width:max-content;margin-inline:auto;padding:calc(10 * var(--u)) calc(26 * var(--u));border:1px solid hsl(var(--h) calc(var(--s) * .6) 40%);border-radius:calc(4 * var(--u));
+--r:radial-gradient(circle,var(--brass) calc(2.4 * var(--u)),transparent calc(3 * var(--u)));
+background:var(--r) left calc(4 * var(--u)) top calc(4 * var(--u)),var(--r) right calc(4 * var(--u)) top calc(4 * var(--u)),var(--r) left calc(4 * var(--u)) bottom calc(4 * var(--u)),var(--r) right calc(4 * var(--u)) bottom calc(4 * var(--u)),hsl(var(--h) 24% 10% / .85);
+background-size:calc(10 * var(--u)) calc(10 * var(--u)),calc(10 * var(--u)) calc(10 * var(--u)),calc(10 * var(--u)) calc(10 * var(--u)),calc(10 * var(--u)) calc(10 * var(--u)),auto;background-repeat:no-repeat}
+#clock.clockwork .lunar i{color:var(--brass);font-weight:700;font-size:calc(34 * var(--u))}
+
+/* Noodle stall: red neon for the time, a tear-off calendar leaf for the moon. */
+#clock.noodle{font-family:Bahnschrift,"Segoe UI",sans-serif;--cold:hsl(calc(var(--h) + 180) var(--s) 66%)}
+#clock.noodle .time{font-weight:300;color:hsl(var(--h) 100% 80%);text-shadow:0 0 calc(5 * var(--u)) hsl(calc(var(--h) - 10) var(--s) 58%),0 0 calc(24 * var(--u)) hsl(calc(var(--h) - 10) var(--s) 50%)}
+#clock.noodle .solar{color:hsl(calc(var(--h) + 180) 60% 86%);text-shadow:0 0 calc(9 * var(--u)) var(--cold)}
+#clock.noodle .lunar i{display:grid;place-items:end center;width:calc(50 * var(--u));height:calc(58 * var(--u));padding-bottom:calc(6 * var(--u));font-weight:600;color:#b3261a;border-radius:calc(4 * var(--u));
+background:linear-gradient(180deg,#b3261a calc(14 * var(--u)),#f3e6cf calc(14 * var(--u)));box-shadow:0 calc(3 * var(--u)) calc(12 * var(--u)) #000b}
+#clock.space{left:47%}

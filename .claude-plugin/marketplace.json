@@ -1,0 +1,7 @@
+{
+  "name": "theme-app",
+  "owner": { "name": "manhnd76" },
+  "plugins": [
+    { "name": "dark-scenes", "source": "./dark-scenes", "description": "Six dark living backdrops with colour and brightness controls." }
+  ]
+}

@@ -1,0 +1,13 @@
+# Built app, its settings and browser data
+desktop-scenes/app/
+desktop-scenes/bin/
+desktop-scenes/obj/
+
+# Written by Claude Code
+.claude-plugin/types/
+**/.claude-plugin/types/
+
+*.lnk
+*.log
+.DS_Store
+Thumbs.db

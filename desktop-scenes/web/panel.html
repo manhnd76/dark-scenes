@@ -1,0 +1,77 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Nền động</title>
+<style>
+:root{--h:220;--s:60%;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font:14px/20px "Segoe UI",sans-serif;color:#eceef2;background:hsl(var(--h) 18% 8%);user-select:none}
+h2{font-size:14px;font-weight:600;margin:0 0 8px}
+section{margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;background:hsl(var(--h) 14% 15%);border:1px solid hsl(var(--h) 12% 24%);border-radius:8px;min-height:36px;padding:6px 12px;cursor:pointer}
+button:hover{background:hsl(var(--h) 14% 20%)}
+button:focus-visible,input:focus-visible{outline:2px solid hsl(var(--h) 80% 70%);outline-offset:2px}
+button[aria-pressed=true]{background:hsl(var(--h) var(--s) 72%);border-color:transparent;color:#0c0d10;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+label.bar{display:block;margin-bottom:14px}
+label.bar span{display:flex;justify-content:space-between;margin-bottom:6px}
+label.bar b{font-weight:400;font-variant-numeric:tabular-nums;color:#b6bac4}
+input[type=range]{appearance:none;width:100%;height:12px;margin:0;border-radius:6px;background:var(--track);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #17181d}
+label.tick{display:flex;gap:10px;align-items:center;min-height:32px;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:hsl(var(--h) var(--s) 65%)}
+#claude{color:#b6bac4;margin:4px 0 0 28px}
+</style>
+<section><h2>Cảnh</h2><div class="grid" id="scenes"></div></section>
+<section><h2>Bộ màu</h2><div class="row" id="presets"></div></section>
+<section id="bars"></section>
+<section><h2>Màn hình</h2><div id="screens"></div></section>
+<section><h2>Ngày giờ</h2>
+<label class="tick"><input type="checkbox" id="clock">Hiện giờ và lịch dương</label>
+<label class="tick"><input type="checkbox" id="lunar">Hiện lịch âm</label></section>
+<section><h2>Hoạt động</h2>
+<label class="tick"><input type="checkbox" id="follow">Chuyển động theo Claude</label><div id="claude"></div>
+<label class="tick"><input type="checkbox" id="cover">Tự dừng khi cửa sổ che kín màn hình</label></section>
+<div class="row"><button id="moving"></button><button id="reset">Về mặc định</button></div>
+<script src="scenes.js"></script>
+<script>
+const $ = id => document.getElementById(id), send = m => window.chrome?.webview?.postMessage(m)
+let s = null
+const BARS = [['hue', 'Tông màu', 360, '°'], ['sat', 'Độ đậm màu', 100, '%'], ['light', 'Sáng tối', 100, '%'], ['speed', 'Tốc độ chuyển động', 100, '%']]
+const steps = (n, f) => 'linear-gradient(90deg,' + Array.from({ length: n }, (_, i) => f(i / (n - 1))) + ')'
+const press = (box, items, on) => { for (const one of items) { const b = document.createElement('button'); b.dataset.id = one.id; if (one.tone) { const d = document.createElement('i'); d.className = 'dot'; d.style.background = `hsl(${one.tone.hue} ${one.tone.sat}% 60%)`; b.append(d) } b.append(one.name); b.onclick = () => on(one); box.append(b) } }
+press($('scenes'), SCENES.list, one => send({ t: 'scene', id: one.id }))
+press($('presets'), SCENES.presets, one => send({ t: 'tone', hue: one.tone.hue, sat: one.tone.sat }))
+for (const [key, name, max, unit] of BARS) {
+  const l = document.createElement('label'); l.className = 'bar'
+  l.innerHTML = `<span>${name}<b></b></span><input type="range" min="0" max="${max}" id="${key}">`
+  l.lastChild.oninput = e => { l.querySelector('b').textContent = e.target.value + unit; send({ t: 'level', key, value: +e.target.value }) }
+  $('bars').append(l)
+}
+$('follow').onchange = e => send({ t: 'follow', on: e.target.checked })
+for (const id of ['clock', 'lunar']) $(id).onchange = e => send({ t: id, on: e.target.checked })
+$('cover').onchange = e => send({ t: 'cover', on: e.target.checked })
+$('moving').onclick = () => send({ t: 'moving', on: !s.moving })
+$('reset').onclick = () => send({ t: 'reset' })
+function show(m) {
+  if (m.t === 'claude') { $('claude').textContent = m.text; return }
+  if (m.t !== 'state') return
+  s = m
+  document.documentElement.style.setProperty('--h', m.hue)
+  document.documentElement.style.setProperty('--s', Math.round(m.sat * 0.8) + '%')
+  for (const b of $('scenes').children) b.setAttribute('aria-pressed', b.dataset.id === m.scene)
+  const tracks = {
+    hue: steps(13, t => `hsl(${t * 360} 75% 55%)`), sat: steps(5, t => `hsl(${m.hue} ${t * 100}% 55%)`),
+    light: steps(5, t => `hsl(${m.hue} ${m.sat * 0.5}% ${8 + t * 72}%)`), speed: steps(5, t => `hsl(${m.hue} ${m.sat * 0.6}% ${22 + t * 36}%)`),
+  }
+  for (const [key, , , unit] of BARS) { const i = $(key); if (document.activeElement !== i || +i.value !== m[key]) i.value = m[key]; i.previousElementSibling.querySelector('b').textContent = m[key] + unit; i.style.setProperty('--track', tracks[key]) }
+  $('screens').replaceChildren(...m.screens.map(one => { const l = document.createElement('label'); l.className = 'tick'; const i = document.createElement('input'); i.type = 'checkbox'; i.checked = one.on; i.onchange = () => send({ t: 'screen', id: one.id, on: i.checked }); l.append(i, one.name); return l }))
+  $('follow').checked = m.follow
+  $('cover').checked = m.cover
+  $('clock').checked = m.clock
+  $('lunar').checked = m.lunar
+  $('lunar').disabled = !m.clock
+  $('moving').textContent = m.moving ? 'Dừng chuyển động' : 'Bật chuyển động'
+}
+window.chrome?.webview?.addEventListener('message', e => show(e.data))
+send({ t: 'ready' })
+</script></html>
